@@ -15,6 +15,45 @@
 </head>
 <body>
 
+  <!-- Loader: vises mens siden indlæses, gemmes selv når den er klar -->
+  <div class="loader" id="loader">
+    <div class="loader-piece"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5a3.5 3.5 0 0 0-2.2 6.2C8.6 9.5 8 10.6 8 12h8c0-1.4-.6-2.5-1.8-3.3A3.5 3.5 0 0 0 12 2.5ZM9 13.5c0 2.3-.9 4.2-2.6 5.5h11.2c-1.7-1.3-2.6-3.2-2.6-5.5H9ZM5 20.5h14V22H5z"/></svg></div>
+    <div class="loader-title">Chess<b>lab</b></div>
+    <div class="loader-sub">Loading<span class="loader-dot">.</span><span class="loader-dot">.</span><span class="loader-dot">.</span></div>
+    <div class="loader-bar"><div class="loader-fill" id="loader-fill"></div></div>
+    <div class="loader-pct" id="loader-pct">0%</div>
+  </div>
+  <script>
+    (function () {
+      var fill = document.getElementById("loader-fill");
+      var pct = document.getElementById("loader-pct");
+      var loader = document.getElementById("loader");
+      var steps = [10, 25, 45, 60, 85, 100];
+      var i = 0;
+
+      function step() {
+        if (i >= steps.length) return waitThenReveal();
+        var v = steps[i++];
+        fill.style.width = v + "%";
+        pct.textContent = v + "%";
+        setTimeout(step, 180 + Math.random() * 180);
+      }
+
+      function waitThenReveal() {
+        var reveal = function () {
+          setTimeout(function () {
+            loader.classList.add("loader-hidden");
+            setTimeout(function () { loader.remove(); }, 500);
+          }, 150);
+        };
+        if (document.readyState === "complete") reveal();
+        else window.addEventListener("load", reveal);
+      }
+
+      step();
+    })();
+  </script>
+
   <!-- Låseskærm: kun folk med Kristians invitationslink kommer ind (se js/gate.js) -->
   <div class="gate hidden" id="gate">
     <div class="gate-card">
