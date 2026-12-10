@@ -54,8 +54,8 @@ const state = {
   premoves: [],             // mine premoves i kø (kan være mange)
   viewPly: null,            // null = vis live-stillingen, ellers nummeret på det træk vi kigger på
   flipped: false,           // sort nederst?
-  timeControl: TIME_CONTROLS[2].items[0],        // tiden i det nuværende parti
-  pendingTimeControl: TIME_CONTROLS[2].items[0], // valgt i "New Game"-fanen
+  timeControl: NO_TIMER,        // tiden i det nuværende parti
+  pendingTimeControl: NO_TIMER, // valgt i "New Game"-fanen
   result: null,             // { winner: "w" | "b" | null, title, reason } når partiet er slut
   drawOffer: null,          // farven der har tilbudt remis
   resignArmed: false,       // "Resign" er trykket én gang og venter på bekræftelse
